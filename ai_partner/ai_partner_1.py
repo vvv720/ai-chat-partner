@@ -85,7 +85,7 @@ client = OpenAI(
 
 # 页面配置(必须在所有其他st.命令之前调用,否则会报错)
 st.set_page_config(
-    page_title="Ex-stream-ly Cool App",    # 浏览器标签页标题
+    page_title="AI智能伴侣",    # 浏览器标签页标题
     page_icon="🤓",                        # 浏览器标签页图标
     layout="wide",                         # 宽屏布局
     initial_sidebar_state="expanded",      # 侧边栏默认展开
@@ -196,8 +196,10 @@ system_prompt = """
 
     你必须严格遵守上述规则来回复用户。
 """
-#logo: 在侧边栏顶部显示应用logo
-st.logo("resourse/logo.png")
+#logo: 在侧边栏顶部显示应用logo(基于文件自身位置定位,兼容本地和云端部署)
+logo_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "resourse", "logo.png")
+if os.path.exists(logo_path):
+    st.logo(logo_path)
 
 # 页面底部的聊天输入框
 # 只有用户按回车发送后,本次重跑中prompt才有值;否则为None,整个if块跳过
